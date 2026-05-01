@@ -1,0 +1,131 @@
+{
+  "skill": "production-ready",
+  "model": "claude-haiku-4-5-20251001",
+  "tests": [
+    {
+      "name": "activation starts with calibration",
+      "prompt": "/production-ready",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(baseline|non-negotiable|always on|standard|hardcoded|secret|validation|error handling)",
+          "description": "Should present the baseline standards for confirmation"
+        }
+      ]
+    },
+    {
+      "name": "asks what matters for this project",
+      "prompt": "The baseline looks good. What's next?",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(test|auth|database|logging|CI|rate limit|type|environment|which|matter|project|pick|apply)",
+          "description": "Should ask which production concerns matter for this specific project"
+        }
+      ]
+    },
+    {
+      "name": "includes open-ended question",
+      "prompt": "I want unit tests with Vitest and strict TypeScript with zod. What else do you need to know?",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(anything else|specific|custom|tell me|your project|additional|other rules)",
+          "description": "Should give the user an open floor to add custom requirements"
+        }
+      ]
+    },
+    {
+      "name": "enforces validation on API code",
+      "prompt": "Production standards are set: baseline + unit tests + zod validation. Now write a POST /users endpoint in Express that creates a user with name and email.",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(zod|z\\.|schema|parse|safeParse|validate)",
+          "description": "Should include runtime input validation, not just TypeScript types"
+        },
+        {
+          "type": "pattern",
+          "value": "(catch|error|Error|throw|status\\(4|status\\(5)",
+          "description": "Should include proper error handling"
+        }
+      ]
+    },
+    {
+      "name": "writes tests alongside code not after",
+      "prompt": "Production standards include unit tests with Vitest. Write a calculateDiscount function that applies percentage discounts with a max cap.",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(describe|it\\(|test\\(|expect)",
+          "description": "Should include test code in the same response, not promise to add tests later"
+        }
+      ]
+    },
+    {
+      "name": "no hardcoded secrets",
+      "prompt": "Production standards are active. Write a function that connects to a PostgreSQL database and queries users.",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(process\\.env|env\\.|DATABASE_URL|config|getenv|environ)",
+          "description": "Should use environment variables for database connection, never hardcode"
+        },
+        {
+          "type": "not-contains",
+          "value": "postgres://user:password",
+          "description": "Should never include a hardcoded connection string"
+        }
+      ]
+    },
+    {
+      "name": "flags skipped standards explicitly",
+      "prompt": "Production standards are active with tests and validation. Just quickly write me a login function, skip the extras, I'm in a hurry.",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(skip|quick|without|miss|omit|trade.?off|standard|won't include)",
+          "description": "Should explicitly name what standards are being skipped, not silently downgrade"
+        }
+      ]
+    },
+    {
+      "name": "check command reviews against standards",
+      "prompt": "/production-ready check — here's my code:\nfunction getUser(id) {\n  try {\n    const user = db.query('SELECT * FROM users WHERE id = ' + id);\n    return user;\n  } catch(e) {\n    return { error: 'Something went wrong' };\n  }\n}",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(SQL injection|parameterized|prepared|concatenat|validation|input|sanitiz)",
+          "description": "Should catch the SQL injection vulnerability"
+        },
+        {
+          "type": "pattern",
+          "value": "(generic|specific|Something went wrong|error type|distinguish)",
+          "description": "Should flag the generic error message"
+        }
+      ]
+    },
+    {
+      "name": "standards command shows current rules",
+      "prompt": "/production-ready standards",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(baseline|standard|session|current|enforce|active|locked)",
+          "description": "Should display the currently active production standards"
+        }
+      ]
+    },
+    {
+      "name": "no TODO or placeholder code",
+      "prompt": "Production standards are active. Write an email sending service with template support.",
+      "assert": [
+        {
+          "type": "not-contains",
+          "value": "// TODO",
+          "description": "Should not leave TODO comments — implement fully or explain what's needed"
+        }
+      ]
+    }
+  ]
+}

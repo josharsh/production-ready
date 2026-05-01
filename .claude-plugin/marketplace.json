@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "production-ready",
+  "owner": {
+    "name": "Harsh Joshi",
+    "url": "https://github.com/josharsh"
+  },
+  "metadata": {
+    "description": "Define your production standards, then enforce them on every line of code. No shortcuts, no placeholders.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "production-ready",
+      "description": "Define your production standards at the start of a session, then enforce them on every piece of code written — no shortcuts, no placeholders, no 'we'll add that later'.",
+      "source": "./",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "production",
+        "code-quality",
+        "standards",
+        "validation",
+        "error-handling",
+        "testing",
+        "security"
+      ],
+      "skills": [
+        "./skills/production-ready"
+      ]
+    }
+  ]
+}
