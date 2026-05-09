@@ -4,8 +4,18 @@ A Claude Code skill that asks what production means to you, then enforces it on 
 
 ## Install
 
+In Claude Code, run:
+
 ```
-/plugin marketplace add https://github.com/josharsh/production-ready
+/plugin marketplace add josharsh/production-ready
+```
+
+Or manually:
+
+```bash
+mkdir -p ~/.claude/skills/production-ready
+curl -sL https://raw.githubusercontent.com/josharsh/production-ready/main/skills/production-ready/SKILL.md \
+  -o ~/.claude/skills/production-ready/SKILL.md
 ```
 
 **Manual:** Copy `skills/production-ready/SKILL.md` to `~/.claude/skills/production-ready/`.
